@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "aliyun.oss.region",
+      "type": "java.lang.String",
+      "description": "Description for aliyun.oss.region."
+    },
+    {
+      "name": "aliyun.oss.endpoint",
+      "type": "java.lang.String",
+      "description": "Description for aliyun.oss.endpoint."
+    },
+    {
+      "name": "aliyun.oss.bucket",
+      "type": "java.lang.String",
+      "description": "Description for aliyun.oss.bucket."
+    }
+  ]
+}
