@@ -1,7 +1,10 @@
 package com.example.filter;
 
 
+import com.example.pojo.LoginInfo;
 import com.example.util.JwtTokenUtil;
+import com.example.util.ThreadLocalUtil;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Objects;
 
 @Component
 @Order(1)
@@ -31,10 +35,20 @@ public class TokenFilter extends OncePerRequestFilter {
         }
 
         try {
-            jwtTokenUtil.parseToken(token);
+            Claims claims = jwtTokenUtil.parseToken(token);
+            String empId = Objects.toString(claims.get("empId"));
+            String name = Objects.toString(claims.get("name"));
+            String username = Objects.toString(claims.get("username"));
+            LoginInfo loginInfo = new LoginInfo();
+            loginInfo.setId(Long.parseLong(empId));
+            loginInfo.setUsername(username);
+            loginInfo.setName(name);
+            ThreadLocalUtil.set(loginInfo);
             filterChain.doFilter(request, response);
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        } finally {
+            ThreadLocalUtil.remove();
         }
     }
 

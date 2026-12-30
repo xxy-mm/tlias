@@ -2,11 +2,7 @@ package com.example.service.impl;
 
 import com.example.mapper.EmployeeExprMapper;
 import com.example.mapper.EmployeeMapper;
-import com.example.pojo.Employee;
-import com.example.pojo.EmployeeExpr;
-import com.example.pojo.EmployeeQueryParam;
-import com.example.pojo.LoginInfo;
-import com.example.pojo.PageResult;
+import com.example.pojo.*;
 import com.example.service.EmployeeService;
 import com.example.util.JwtTokenUtil;
 import com.github.pagehelper.Page;
@@ -15,7 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @Service
@@ -71,9 +69,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeMapper.update(employee);
 
         employeeExprMapper.deleteByEmpIds(List.of(employee.getId()));
-
-        employee.getExprList().forEach(employeeExpr -> employeeExpr.setEmpId(employee.getId()));
-        employeeExprMapper.insertBatch(employee.getExprList());
+        List<EmployeeExpr> exprList = employee.getExprList();
+        if (exprList != null && !exprList.isEmpty()) {
+            exprList.forEach(employeeExpr -> employeeExpr.setEmpId(employee.getId()));
+            employeeExprMapper.insertBatch(exprList);
+        }
     }
 
     @Override
@@ -86,7 +86,13 @@ public class EmployeeServiceImpl implements EmployeeService {
         loginInfo.setId(emp.getId());
         loginInfo.setUsername(emp.getUsername());
         loginInfo.setName(emp.getName());
-        loginInfo.setToken(jwtTokenUtil.generateToken(String.valueOf(emp.getId())));
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("empId", emp.getId());
+        map.put("username", emp.getUsername());
+        map.put("name", emp.getName());
+
+        loginInfo.setToken(jwtTokenUtil.generateToken(map));
         return loginInfo;
     }
 }

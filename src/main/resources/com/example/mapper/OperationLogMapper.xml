@@ -1,0 +1,19 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.mapper.OperationLogMapper">
+
+    <!-- ... existing code ... -->
+    <insert id="insert">
+        INSERT INTO operation_log (
+            operate_emp_id, operate_emp_name, operate_time, class_name, method_name, method_params,
+            return_value, cost_time, error
+        )
+        VALUES (
+            #{operateEmpId}, #{operateEmpName}, #{operateTime}, #{className}, #{methodName},
+            #{methodParams}, #{returnValue}, #{costTime}, #{error}
+        )
+    </insert>
+    <!-- ... existing code ... -->
+</mapper>

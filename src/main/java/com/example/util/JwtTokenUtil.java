@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.Map;
 
 @Component
 public class JwtTokenUtil {
@@ -28,10 +29,10 @@ public class JwtTokenUtil {
         this.expireMillis = expireMillis;
     }
 
-    public String generateToken(String subject) {
+    public String generateToken(Map<String, Object> claims) {
         Date now = new Date();
         return Jwts.builder()
-                .subject(subject)
+                .claims(claims)
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expireMillis))
                 .signWith(key, Jwts.SIG.HS256)
