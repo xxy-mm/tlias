@@ -89,4 +89,27 @@
         FROM emp
         WHERE id = #{id}
     </select>
+    <select id="selectByUsername" resultType="com.example.pojo.Employee">
+        SELECT id, username, password, name
+        FROM emp
+        WHERE username = #{username}
+    </select>
+    <select id="getEmpJobData" resultType="java.util.Map">
+        SELECT CASE
+                WHEN job = 1 THEN '班主任'
+                WHEN job = 2 THEN '讲师'
+                WHEN job = 3 THEN '学工主管'
+                WHEN job = 4 THEN '教研主管'
+                WHEN job = 5 THEN '咨询师'
+                ELSE '其他'
+            END AS pos,
+            COUNT(0) num
+        FROM emp
+        GROUP BY job;
+    </select>
+    <select id="getEmpGenderData" resultType="map">
+        SELECT if(gender = 1, '男性员工', '女性员工') name, COUNT(0) AS value
+        FROM emp
+        GROUP BY gender;
+    </select>
 </mapper>

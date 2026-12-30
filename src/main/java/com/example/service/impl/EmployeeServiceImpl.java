@@ -5,8 +5,10 @@ import com.example.mapper.EmployeeMapper;
 import com.example.pojo.Employee;
 import com.example.pojo.EmployeeExpr;
 import com.example.pojo.EmployeeQueryParam;
+import com.example.pojo.LoginInfo;
 import com.example.pojo.PageResult;
 import com.example.service.EmployeeService;
+import com.example.util.JwtTokenUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -69,5 +72,19 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employee.getExprList().forEach(employeeExpr -> employeeExpr.setEmpId(employee.getId()));
         employeeExprMapper.insertBatch(employee.getExprList());
+    }
+
+    @Override
+    public LoginInfo login(Employee employee) {
+        Employee emp = employeeMapper.selectByUsername(employee.getUsername());
+        if (emp == null || !Objects.equals(emp.getPassword(), employee.getPassword())) {
+            return null;
+        }
+        LoginInfo loginInfo = new LoginInfo();
+        loginInfo.setId(emp.getId());
+        loginInfo.setUsername(emp.getUsername());
+        loginInfo.setName(emp.getName());
+        loginInfo.setToken(JwtTokenUtil.generateToken(String.valueOf(emp.getId())));
+        return loginInfo;
     }
 }
