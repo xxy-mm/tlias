@@ -6,11 +6,15 @@ import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 
 @WebFilter("/*")
 public class TokenFilter implements Filter {
+
+    @Autowired
+    private JwtTokenUtil jwtTokenUtil;
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
@@ -36,7 +40,7 @@ public class TokenFilter implements Filter {
 
         // if the token is valid, by pass, else  return
         try {
-            JwtTokenUtil.parseToken(token);
+            jwtTokenUtil.parseToken(token);
             chain.doFilter(req, resp);
         } catch (Exception e) {
             resp.setStatus(401);

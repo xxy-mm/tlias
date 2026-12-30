@@ -24,6 +24,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     private EmployeeMapper employeeMapper;
     @Autowired
     private EmployeeExprMapper employeeExprMapper;
+    @Autowired
+    private JwtTokenUtil jwtTokenUtil;
 
 
     @Override
@@ -84,7 +86,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         loginInfo.setId(emp.getId());
         loginInfo.setUsername(emp.getUsername());
         loginInfo.setName(emp.getName());
-        loginInfo.setToken(JwtTokenUtil.generateToken(String.valueOf(emp.getId())));
+        loginInfo.setToken(jwtTokenUtil.generateToken(String.valueOf(emp.getId())));
         return loginInfo;
     }
 }

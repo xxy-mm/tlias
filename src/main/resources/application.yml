@@ -18,3 +18,10 @@ aliyun:
     region: cn-hangzhou
     endpoint: https://oss-cn-hangzhou.aliyuncs.com
     bucket: xxymm
+
+tlias:
+  jwt:
+    # 从环境变量 JWT_SECRET 读取签名密钥（长度至少 32 字节），真实密钥不要写入代码或配置文件
+    secret: ${JWT_SECRET:}
+    # 令牌有效期，默认 1 小时
+    expire-millis: ${JWT_EXPIRE_MILLIS:3600000}
